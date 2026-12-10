@@ -72,6 +72,17 @@ const maxOnlyForm = reactive({ dateInput: '' })
       />
     </ConnectPageSection>
 
+    <ConnectPageSection :heading="{ label: 'Initial View Date Example' }" ui-body="p-4 space-y-4">
+      <p>Opens date picker to the initial view date (July 1, 2028)</p>
+      <ConnectInputDatePicker
+        id="initial-view-date-picker"
+        v-model="basic"
+        label="Initial Date"
+        min-date="2028-07-01"
+        initial-view-date="2028-07-01"
+      />
+    </ConnectPageSection>
+
     <ConnectPageSection :heading="{ label: 'Schema Validation — Required & Format' }" ui-body="p-4 space-y-4">
       <p>
         Uses <code>getDateSchema({ required: true })</code> from <code>utils/schemas/date.ts</code>.
