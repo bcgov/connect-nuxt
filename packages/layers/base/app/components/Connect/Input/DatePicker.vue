@@ -9,6 +9,7 @@ const props = defineProps<{
   label: string
   minDate?: string
   maxDate?: string
+  initialViewDate?: string
   disabled?: boolean
   // accessibility hint (sets aria-required) only — does not enforce anything.
   // actual required/optional validation comes from getDateSchema({ required }) in
@@ -90,6 +91,7 @@ function onInputKeydown(event: KeyboardEvent) {
 
 const calendarMinValue = computed(() => toCalendarDate(props.minDate))
 const calendarMaxValue = computed(() => toCalendarDate(props.maxDate))
+const calendarPlaceholder = computed(() => toCalendarDate(props.initialViewDate))
 const calendarValue = computed(() => toCalendarDate(dateInput.value, DATE_DISPLAY_FORMAT))
 
 const isDateUnavailable = (date: DateValue): boolean => {
@@ -345,6 +347,7 @@ function clearDate() {
               <UCalendar
                 :aria-label="$t('connect.label.chooseDate')"
                 :model-value="calendarValue"
+                :placeholder="calendarPlaceholder"
                 :min-value="calendarMinValue"
                 :max-value="calendarMaxValue"
                 :is-date-unavailable="isDateUnavailable"

@@ -1,6 +1,7 @@
 import { describe, test, expect, vi, afterEach } from 'vitest'
 import { nextTick } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { CalendarDate } from '@internationalized/date'
 import DatePicker from '../../../app/components/Connect/Input/DatePicker.vue'
 import DatePickerFormFieldFixture from './fixtures/DatePickerFormFieldFixture.vue'
 
@@ -48,7 +49,7 @@ const MockUCalendar = {
       @click="$emit('update:modelValue', { year: 2026, month: 7, day: 15 })"
     >pick</button>
   `,
-  props: ['modelValue', 'minValue', 'maxValue', 'isDateUnavailable', 'ariaLabel'],
+  props: ['modelValue', 'placeholder', 'minValue', 'maxValue', 'isDateUnavailable', 'ariaLabel'],
   emits: ['update:modelValue']
 }
 
@@ -72,6 +73,46 @@ describe('ConnectInputDatePicker Component', () => {
 
     expect(wrapper.find('label').text()).toBe('Test Date')
     expect((wrapper.find('input').element as HTMLInputElement).value).toBe('January 1, 2026')
+  })
+
+  test('opens the calendar at the initial view date when one is provided', async () => {
+    const wrapper = await mountSuspended(DatePicker, {
+      props: { label: 'Test Date', modelValue: '', initialViewDate: '2028-06-01' },
+      global: { stubs }
+    })
+
+    await wrapper.find('input').trigger('focus')
+
+    const calendar = wrapper.findComponent(MockUCalendar)
+    expect(calendar.props('placeholder').toString()).toBe('2028-06-01')
+  })
+
+  test('leaves the calendar default unchanged when no initial view date is provided', async () => {
+    const wrapper = await mountSuspended(DatePicker, {
+      props: { label: 'Test Date', modelValue: '' },
+      global: { stubs }
+    })
+
+    await wrapper.find('input').trigger('focus')
+
+    const calendar = wrapper.findComponent(MockUCalendar)
+    expect(calendar.props('placeholder')).toBeUndefined()
+  })
+
+  test('enables dates inclusively within the supplied minimum and maximum dates', async () => {
+    const wrapper = await mountSuspended(DatePicker, {
+      props: { label: 'Test Date', modelValue: '', minDate: '2028-06-01', maxDate: '2029-06-01' },
+      global: { stubs }
+    })
+
+    await wrapper.find('input').trigger('focus')
+
+    const calendar = wrapper.findComponent(MockUCalendar)
+    const isDateUnavailable = calendar.props('isDateUnavailable') as (date: CalendarDate) => boolean
+    expect(isDateUnavailable(new CalendarDate(2028, 5, 31))).toBe(true)
+    expect(isDateUnavailable(new CalendarDate(2028, 6, 1))).toBe(false)
+    expect(isDateUnavailable(new CalendarDate(2029, 6, 1))).toBe(false)
+    expect(isDateUnavailable(new CalendarDate(2029, 6, 2))).toBe(true)
   })
 
   test('syncs the model synchronously as the user types, without waiting for the auto-format debounce', async () => {
