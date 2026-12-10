@@ -1,5 +1,12 @@
 # @sbc-connect/nuxt-pay
 
+## 0.9.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @sbc-connect/nuxt-auth@0.19.1
+
 ## 0.9.0
 
 ### Minor Changes

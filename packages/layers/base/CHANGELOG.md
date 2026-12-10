@@ -1,5 +1,11 @@
 # @sbc-connect/nuxt-base
 
+## 0.16.1
+
+### Patch Changes
+
+- [#215](https://github.com/bcgov/connect-nuxt/pull/215) [`37500da`](https://github.com/bcgov/connect-nuxt/commit/37500da5607db3637ce89e9f3f78ba3e2d699e22) Thanks [@meawong](https://github.com/meawong)! - DatePicker: Allow date-picker calendars to open at a supplied initial view date.
+
 ## 0.16.0
 
 ### Minor Changes
