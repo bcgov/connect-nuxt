@@ -1,5 +1,13 @@
 # @sbc-connect/nuxt-auth
 
+## 0.19.1
+
+### Patch Changes
+
+- Updated dependencies [[`37500da`](https://github.com/bcgov/connect-nuxt/commit/37500da5607db3637ce89e9f3f78ba3e2d699e22)]:
+  - @sbc-connect/nuxt-base@0.16.1
+  - @sbc-connect/nuxt-forms@0.10.1
+
 ## 0.19.0
 
 ### Minor Changes
