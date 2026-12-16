@@ -27,6 +27,7 @@ const removeButtonAttrs = (button: ConnectButton) => {
       <span
         v-if="button.alertText"
         class="error-message-icon error-message-icon-inline text-error"
+        role="alert"
         :style="getAlertIconStyle(button.alertIcon)"
       >{{ button.alertText }}</span>
     </p>

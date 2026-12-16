@@ -11,6 +11,7 @@ describe('ConnectButtonControlButtons Component', () => {
     const alert = wrapper.find('span.text-error')
     expect(alert.text()).toBe('Alert text')
     expect(alert.classes()).toContain('error-message-icon')
+    expect(alert.attributes('role')).toBe('alert')
     expect(alert.attributes('style')).toBeUndefined()
   })
 
