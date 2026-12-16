@@ -39,7 +39,7 @@ const padding = paddingClass === 'x-default'
         <span>{{ label }}</span>
         <span
           v-if="error && typeof error === 'object' && 'message' in error && showErrorMsg"
-          class="font-normal text-error"
+          class="error-message-icon font-normal text-error"
         >
           {{ error.message }}
         </span>

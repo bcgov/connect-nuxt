@@ -15,6 +15,10 @@ export const getBaseSidebarItems = () => {
             to: localePath('/examples/components/ConnectButtonControl/Default')
           },
           {
+            label: 'No Alert Icon',
+            to: localePath('/examples/components/ConnectButtonControl/NoAlertIcon')
+          },
+          {
             label: 'Options',
             to: localePath('/examples/components/ConnectButtonControl/Options')
           },

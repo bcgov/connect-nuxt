@@ -40,6 +40,8 @@ Standard Connect formfield wrapper, similar to a fieldset except **specifically*
 
 ![Screenshot of ConnectFormFieldWrapper component.](./img/connect-form-field-wrapper.png)
 
+When `showErrorMsg` is set, the error message in `ConnectFieldset` and `ConnectFormFieldWrapper` is prefixed with the validation error icon. See [Validation Error Icon](../base/overview.md#validation-error-icon) for how to turn it off.
+
 #### Other
 
 - ConnectFormInput

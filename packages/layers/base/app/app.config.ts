@@ -247,7 +247,7 @@ export default defineAppConfig({
         label: 'block font-bold text-base text-neutral-highlighted',
         container: 'mt-1 relative',
         description: 'text-(--ui-text) text-base text-neutral-toned mb-4 whitespace-normal',
-        error: 'pl-4.5 mt-1 text-(--ui-error) text-xs',
+        error: 'error-message-icon pl-(--connect-error-indent) mt-1 text-(--ui-error) text-xs',
         hint: 'text-(--ui-text)',
         help: 'pl-4.5 mt-1 text-(--ui-text) text-xs'
       },

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 defineProps<{ buttons: ConnectButton[], position: 'left' | 'right' }>()
 
-// remove alertText and removeAlertSpacing from being added to button html attrs
+// remove alertIcon, alertText and removeAlertSpacing from being added to button html attrs
 const removeButtonAttrs = (button: ConnectButton) => {
   const newButton = { ...button }
+  delete newButton['alertIcon']
   delete newButton['alertText']
   delete newButton['removeAlertSpacing']
   return newButton
@@ -21,8 +22,13 @@ const removeButtonAttrs = (button: ConnectButton) => {
       class="grow px-7 py-3 mb-1 justify-center"
       v-bind="removeButtonAttrs(button)"
     />
-    <p :class="['text-center', !button.removeAlertSpacing ? 'h-[1.25rem]' : '']">
-      <span v-if="button.alertText" class="text-error">{{ button.alertText }}</span>
+    <!-- contain-inline-size: alert text takes the button's width and never widens it -->
+    <p :class="['contain-inline-size text-center', !button.removeAlertSpacing ? 'h-[1.25rem]' : '']">
+      <span
+        v-if="button.alertText"
+        class="error-message-icon error-message-icon-inline text-error"
+        :style="getAlertIconStyle(button.alertIcon)"
+      >{{ button.alertText }}</span>
     </p>
   </div>
 </template>
