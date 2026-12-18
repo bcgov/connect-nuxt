@@ -304,4 +304,46 @@ body {
     pointer-events: none;
     z-index: 1;
   }
+
+  /* caution icon (mdi:alert) before a validation error message */
+  /* Opt-out: set --connect-error-icon: 0 on :root (or any subtree) to leave the message as plain text */
+  /* Defaults to 1 through the var() fallback, not a :root declaration: layer css loads after a consumer's, so a :root default here would win over theirs */
+  /* Pseudo element so it applies to the UFormField error slot, which has no global slot override */
+  .error-message-icon {
+    display: flex;
+    align-items: flex-start;
+    --connect-error-icon-on: var(--connect-error-icon, 1);
+    gap: calc(1em / 3 * var(--connect-error-icon-on));
+    /* text indent of a UFormField error (pl-(--connect-error-indent)), dropped when the icon takes its place */
+    --connect-error-indent: calc(1.125rem * (1 - var(--connect-error-icon-on)));
+  }
+
+  .error-message-icon::before {
+    content: "";
+    flex-shrink: 0;
+    /* em so the icon scales with the message text: 1rem beside text-xs */
+    width: calc(4em / 3 * var(--connect-error-icon-on));
+    height: calc(4em / 3 * var(--connect-error-icon-on));
+    height: calc(1lh * var(--connect-error-icon-on));
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2z'/%3E%3C/svg%3E") center / calc(4em / 3) no-repeat;
+  }
+
+  /* inline variant for centred text: the icon stays attached to the first line when the message wraps */
+  .error-message-icon-inline {
+    display: inline;
+  }
+
+  .error-message-icon-inline::before {
+    display: inline-block;
+    vertical-align: top;
+    margin-inline-end: calc(1em / 3 * var(--connect-error-icon-on));
+  }
+
+  @media (forced-colors: active) {
+    .error-message-icon::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
 }

@@ -64,7 +64,7 @@ buttonControl.setButtonControl({
   <div>
     <ConnectPageSection :heading="{ label: 'Connect Button Control (stacked example)' }">
       <div class="p-10">
-        <ConnectButtonControl state-key="stacked" class="mx-auto max-w-[300px] bg-shade-new" />
+        <ConnectButtonControl state-key="stacked" class="mx-auto max-w-[350px] bg-shade-new" />
       </div>
     </ConnectPageSection>
   </div>

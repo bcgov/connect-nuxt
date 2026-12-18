@@ -25,14 +25,18 @@ const rightAlertText = computed(() => buttonControl.value?.rightGroup.alertText 
           data-testid="left-buttons"
         >
           <div
-            class="relative grow flex flex-col flex-wrap gap-4 @4xl:grow-0"
-            :class="(leftGroup.class || '') + (leftGroup.stacked ? '' : ' flex-row')"
+            class="relative grow flex flex-col gap-4 @4xl:grow-0"
+            :class="(leftGroup.class || '') + (leftGroup.stacked ? '' : ' flex-row flex-wrap')"
           >
             <div
               v-if="leftAlertText"
               class="absolute flex flex-wrap justify-start bottom-1/3 right-[-13rem] w-[12rem]"
             >
-              <p class="text-error" role="alert">
+              <p
+                class="error-message-icon text-error"
+                role="alert"
+                :style="getAlertIconStyle(buttonControl?.leftGroup.alertIcon)"
+              >
                 {{ leftAlertText }}
               </p>
             </div>
@@ -46,14 +50,18 @@ const rightAlertText = computed(() => buttonControl.value?.rightGroup.alertText 
           data-testid="right-buttons"
         >
           <div
-            class="relative grow flex flex-col flex-wrap gap-4 @4xl:grow-0"
-            :class="(rightGroup.class || '') + (rightGroup.stacked ? '' : ' flex-row')"
+            class="relative grow flex flex-col gap-4 @4xl:grow-0"
+            :class="(rightGroup.class || '') + (rightGroup.stacked ? '' : ' flex-row flex-wrap')"
           >
             <div
               v-if="rightAlertText"
               class="absolute flex flex-wrap justify-end bottom-1/3 left-[-13rem] w-[12rem]"
             >
-              <p class="text-error" role="alert">
+              <p
+                class="error-message-icon text-error"
+                role="alert"
+                :style="getAlertIconStyle(buttonControl?.rightGroup.alertIcon)"
+              >
                 {{ rightAlertText }}
               </p>
             </div>
