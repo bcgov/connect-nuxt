@@ -89,6 +89,9 @@ describe('ConnectPageSection Component', () => {
       expect(icon.exists()).toBe(true)
       expect(icon.props('name')).toBe('i-mdi-home')
       expect(icon.props('class')).toBe('size-6 shrink-0 text-primary')
+      expect(icon.attributes('aria-hidden')).toBe('true')
+      // phrasing content only: a div is not allowed in a heading
+      expect(wrapper.find('h2 div').exists()).toBe(false)
     })
 
     test('applies custom classes to the heading label and icon', async () => {

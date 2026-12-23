@@ -9,17 +9,19 @@ const breadcrumbs = computed<ConnectBreadcrumb[]>(() => {
   const metaCrumbs = useRoute().meta.breadcrumbs as ConnectBreadcrumb[] | undefined
 
   if (metaCrumbs) {
-    return metaCrumbs.map((bc) => {
-      if (bc.appendAccountId && props.accountId) {
+    return metaCrumbs.map((bc, i) => {
+      // last crumb is the current page: UBreadcrumb sets aria-current="page" on an active last item only
+      const crumb = i === metaCrumbs.length - 1 ? { active: true, ...bc } : bc
+      if (crumb.appendAccountId && props.accountId) {
         return {
-          ...bc,
-          to: appendUrlParam(bc.to as string, 'accountid', props.accountId)
+          ...crumb,
+          to: appendUrlParam(crumb.to as string, 'accountid', props.accountId)
         }
       }
-      return bc
+      return crumb
     })
   } else {
-    return [{ label: t('connect.breadcrumb.default') }]
+    return [{ label: t('connect.breadcrumb.default'), active: true }]
   }
 })
 

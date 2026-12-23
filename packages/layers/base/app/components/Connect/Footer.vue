@@ -69,8 +69,8 @@ const appVersions = computed<string[]>(() => {
               :target="link.target"
               :class="[
                 'rounded p-1 text-sm text-secondary',
-                'hover:underline focus:outline-none',
-                'focus-visible:ring-2 focus-visible:ring-secondary'
+                'hover:underline outline-secondary outline-offset-2',
+                'focus-visible:outline-2'
               ]"
             >
               {{ $t(link.label) }}

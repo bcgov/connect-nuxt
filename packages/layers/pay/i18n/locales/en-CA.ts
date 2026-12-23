@@ -8,6 +8,7 @@ export default {
       futureEffectiveFee: 'Future Effective Fee',
       gst: 'GST',
       noFee: 'No Fee',
+      notYetCalculated: 'Not yet calculated',
       priorityFee: 'Priority Fee',
       processingFee: 'Processing Fee',
       pst: 'PST',

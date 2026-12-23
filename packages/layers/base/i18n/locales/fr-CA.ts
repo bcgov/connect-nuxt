@@ -9,7 +9,7 @@ export default {
     },
     footer: {
       /* Only include footer values that extended apps may overwrite */
-      navLabel: 'Liens utiles' // <nav> aria-label
+      navLabel: 'Pied de page' // <nav> aria-label
     },
     header: {
       /* Only include header values that extended apps may overwrite */
@@ -27,8 +27,10 @@ export default {
       fees: 'Frais',
       goBack: 'Retour',
       home: 'Accueil',
+      loading: 'Chargement',
       localeSelect: 'Sélectionnez une langue, langue courante: Français',
       privacy: 'Confidentialité',
+      skipToMain: 'Passer au contenu principal',
       whatsNew: 'Nouveautés',
       whatsNewAria: 'Nouveautés, {count} non lues',
       whatsNewSlideover: 'Nouveautés — Registres de la CB'

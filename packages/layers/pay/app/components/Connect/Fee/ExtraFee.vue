@@ -14,11 +14,17 @@ const itemFee = computed(() => {
 
 <template>
   <div class="flex justify-between pl-9 pr-3 py-3">
-    <p class="font-bold text-highlighted">
+    <dt class="font-bold text-highlighted">
       {{ description }}
-    </p>
-    <p class="text-highlighted">
-      {{ showFeeValue ? itemFee: '$ -' }}
-    </p>
+    </dt>
+    <dd class="text-highlighted">
+      <template v-if="showFeeValue">
+        {{ itemFee }}
+      </template>
+      <template v-else>
+        <span aria-hidden="true">$ -</span>
+        <span class="sr-only">{{ $t('connect.label.notYetCalculated') }}</span>
+      </template>
+    </dd>
   </div>
 </template>
