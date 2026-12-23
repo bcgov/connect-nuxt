@@ -22,7 +22,10 @@ describe('ConnectAddressDisplay.vue', () => {
       }
     })
 
-    const addressLines = wrapper.findAll('[data-testid="address-line"]')
+    // one address element, lines split by br, so it reads as one group
+    const address = wrapper.find('address')
+    expect(address.findAll('br').length).toBe(3)
+    const addressLines = address.findAll('[data-testid="address-line"]')
     expect(addressLines.length).toBe(4)
     expect(addressLines[0]!.text()).toBe('123 Main St,')
     expect(addressLines[1]!.text()).toBe('Apt 101,')

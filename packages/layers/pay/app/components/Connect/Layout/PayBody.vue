@@ -1,14 +1,17 @@
 <template>
-  <div class="flex flex-col md:flex-row md:gap-6 grow app-inner-container">
+  <div class="flex flex-col lg:flex-row lg:gap-6 grow app-inner-container">
     <div class="grow overflow-hidden">
       <slot />
     </div>
 
-    <div class="shrink-0 md:w-[300px] md:static sticky md:mt-10">
-      <div class="sticky md:top-10">
+    <aside
+      class="shrink-0 lg:w-[300px] lg:static sticky lg:mt-10"
+      :aria-label="$t('connect.label.feeSummary')"
+    >
+      <div class="sticky lg:top-10">
         <ConnectFeeWidget />
         <slot name="actions" />
       </div>
-    </div>
+    </aside>
   </div>
 </template>

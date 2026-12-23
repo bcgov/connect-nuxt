@@ -64,15 +64,15 @@ const addressDisplay = computed<string[]>(() =>
     data-testid="address-display"
     class="flex flex-col gap-2"
   >
-    <div>
-      <div
+    <address class="not-italic">
+      <template
         v-for="addressLine, i in addressDisplay"
         :key="addressLine + i"
-        data-testid="address-line"
       >
-        {{ addressLine }}
-      </div>
-    </div>
+        <br v-if="i > 0">
+        <span data-testid="address-line">{{ addressLine }}</span>
+      </template>
+    </address>
     <span
       v-if="address.locationDescription"
       data-testid="location-description"

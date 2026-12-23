@@ -8,7 +8,7 @@ export default {
     },
     footer: {
       /* Only include footer values that extended apps may overwrite */
-      navLabel: 'Useful Links' // <nav> aria-label
+      navLabel: 'Footer' // <nav> aria-label
     },
     header: {
       /* Only include header values that extended apps may overwrite */
@@ -33,9 +33,11 @@ export default {
       goHome: 'Go Home',
       home: 'Home',
       hoursOfOperation: 'Hours of Operation',
+      loading: 'Loading',
       localeSelect: 'Select a Language, current language: English',
       openCalendar: 'Open Calendar',
       privacy: 'Privacy',
+      skipToMain: 'Skip to Main Content',
       whatsNew: "What's New",
       whatsNewAria: "What's New, {count} unread",
       whatsNewSlideover: "What's New at BC Registries"

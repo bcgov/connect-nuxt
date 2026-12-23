@@ -37,6 +37,8 @@ describe('ConnectSpinner Component', () => {
     expect(spinnerSvg).not.toBeNull()
 
     expect(overlayDiv?.classList.contains('bg-gray-100')).toBe(true)
+
+    wrapper.unmount()
   })
 
   test('does not render when overlay prop is false', async () => {
@@ -51,5 +53,41 @@ describe('ConnectSpinner Component', () => {
     expect(spinner.classes()).toContain('absolute')
 
     expect(document.body.querySelector('.spinner')).toBeNull()
+  })
+
+  test('inline spinner is a labelled status', async () => {
+    const wrapper = await mountSuspended(ConnectSpinner)
+
+    const spinner = wrapper.find('svg')
+    expect(spinner.attributes('role')).toBe('status')
+    expect(spinner.attributes('aria-label')).toBe('Loading')
+  })
+
+  test('fullscreen spinner announces loading and makes the page behind it inert', async () => {
+    const page = document.createElement('div')
+    const button = document.createElement('button')
+    page.appendChild(button)
+    document.body.appendChild(page)
+    button.focus()
+
+    const wrapper = await mountSuspended(ConnectSpinner, {
+      props: { fullscreen: true },
+      attachTo: document.body
+    })
+
+    await nextTick()
+    await nextTick()
+    expect(document.body.querySelector('[role="status"]')?.textContent).toBe('Loading')
+    expect(page.hasAttribute('inert')).toBe(true)
+    document.body.querySelectorAll('[data-connect-spinner]').forEach((el) => {
+      expect(el.hasAttribute('inert')).toBe(false)
+    })
+
+    // happy-dom keeps focus on an inert element: mimic the browser dropping it
+    button.blur()
+    wrapper.unmount()
+
+    expect(page.hasAttribute('inert')).toBe(false)
+    expect(document.activeElement).toBe(button)
   })
 })

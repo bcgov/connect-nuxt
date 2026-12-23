@@ -1,4 +1,4 @@
-import { describe, test, expect } from 'vitest'
+import { describe, test, expect, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { ConnectButtonControlButtons } from '#components'
 
@@ -34,5 +34,46 @@ describe('ConnectButtonControlButtons Component', () => {
     expect(alerts[1]!.attributes('style')).toBeUndefined()
     // not passed through to the button element
     expect(wrapper.find('button').attributes('alerticon')).toBeUndefined()
+  })
+
+  test('a disabled button is aria-disabled, stays focusable and does not run its click', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(ConnectButtonControlButtons, {
+      props: { position: 'left', buttons: [{ label: 'Save', disabled: true, onClick }] }
+    })
+
+    const button = wrapper.find('button')
+    expect(button.attributes('aria-disabled')).toBe('true')
+    expect(button.attributes('disabled')).toBeUndefined()
+    expect(button.attributes('aria-busy')).toBeUndefined()
+    await button.trigger('click')
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  test('a loading button is aria-busy with a spinning icon and does not run its click', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(ConnectButtonControlButtons, {
+      props: { position: 'left', buttons: [{ label: 'Save', loading: true, onClick }] }
+    })
+
+    const button = wrapper.find('button')
+    expect(button.attributes('aria-disabled')).toBe('true')
+    expect(button.attributes('aria-busy')).toBe('true')
+    expect(button.attributes('disabled')).toBeUndefined()
+    expect(button.find('.animate-spin').exists()).toBe(true)
+    await button.trigger('click')
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  test('an enabled button runs its click', async () => {
+    const onClick = vi.fn()
+    const wrapper = await mountSuspended(ConnectButtonControlButtons, {
+      props: { position: 'left', buttons: [{ label: 'Save', onClick }] }
+    })
+
+    const button = wrapper.find('button')
+    expect(button.attributes('aria-disabled')).toBeUndefined()
+    await button.trigger('click')
+    expect(onClick).toHaveBeenCalledOnce()
   })
 })

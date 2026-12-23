@@ -8,6 +8,13 @@ const colors = [
   'error'
 ]
 
+const buttonVariants = ['solid', 'outline', 'soft', 'subtle', 'ghost', 'link']
+
+// 2px ring in brand blue (#003366), 2px away from the element
+const focusRing = 'outline-brand outline-offset-2 focus-visible:outline-2'
+// text fields match :focus-visible on click, so their ring follows the last input method
+const textFieldFocusRing = 'outline-brand outline-offset-2 focus:outline-none keyboard-focus:outline-solid keyboard-focus:outline-2'
+
 export default defineAppConfig({
   connect: {
     header: {
@@ -86,15 +93,15 @@ export default defineAppConfig({
           variant: 'solid',
           class: 'font-bold hover:bg-(--ui-primary)/75 disabled:bg-(--ui-primary) aria-disabled:bg-(--ui-primary) outline-offset-2'
         },
-        ...colors.map(color => ({
-          color,
-          class: `outline-${color}/100`
+        ...buttonVariants.map(variant => ({
+          variant,
+          class: focusRing
         })),
-        ...colors.map(color => ({
-          color,
-          variant: 'solid',
-          class: 'outline-offset-2'
-        })),
+        // secondary (white) buttons sit on dark backgrounds
+        {
+          color: 'secondary',
+          class: 'outline-secondary'
+        },
         ...colors.map(color => ({
           color,
           variant: 'outline',
@@ -184,7 +191,15 @@ export default defineAppConfig({
           class: {
             root: 'has-data-[state=checked]:border-line-muted cursor-pointer'
           }
-        }
+        },
+        // error: the color a UFormField forces on an invalid field
+        ...['primary', 'error'].map(color => ({
+          color,
+          variant: 'list',
+          class: {
+            base: focusRing
+          }
+        }))
       ]
     },
     container: {
@@ -320,7 +335,7 @@ export default defineAppConfig({
           }
         },
         variant: {
-          bcGov: 'ring-0 ring-transparent peer rounded-t-sm rounded-b-none bg-shade shadow-input focus:ring-0 focus:outline-none focus:shadow-input-focus text-neutral-highlighted aria-invalid:shadow-input-error aria-invalid:focus:shadow-input-error aria-invalid:ring-0'
+          bcGov: `ring-0 ring-transparent peer rounded-t-sm rounded-b-none bg-shade shadow-input focus:ring-0 ${textFieldFocusRing} focus:shadow-input-focus text-neutral-highlighted aria-invalid:shadow-input-error aria-invalid:focus:shadow-input-error aria-invalid:ring-0`
         }
       },
       defaultVariants: {
@@ -347,7 +362,7 @@ export default defineAppConfig({
           }
         },
         variant: {
-          bcGov: 'ring-0 ring-transparent peer rounded-t-sm rounded-b-none bg-shade shadow-input focus:ring-0 focus:outline-none focus:shadow-input-focus text-neutral-highlighted aria-invalid:shadow-input-error aria-invalid:focus:shadow-input-error aria-invalid:ring-0'
+          bcGov: `ring-0 ring-transparent peer rounded-t-sm rounded-b-none bg-shade shadow-input focus:ring-0 ${textFieldFocusRing} focus:shadow-input-focus text-neutral-highlighted aria-invalid:shadow-input-error aria-invalid:focus:shadow-input-error aria-invalid:ring-0`
         }
       },
       defaultVariants: {
@@ -357,7 +372,7 @@ export default defineAppConfig({
       }
     },
     link: {
-      base: 'outline-primary/100 focus-visible:outline-2 outline-offset-2'
+      base: focusRing
     },
     skeleton: {
       base: 'bg-gray-200'
@@ -391,7 +406,7 @@ export default defineAppConfig({
           }
         },
         variant: {
-          bcGov: 'peer ring-0! rounded-t-sm rounded-b-none bg-shade focus:ring-0 focus:outline-none shadow-input shadow-input focus-visible:shadow-input-focus data-[state=open]:shadow-input-focus text-neutral-highlighted aria-[invalid=true]:shadow-input-error! delay-50'
+          bcGov: `peer ring-0! rounded-t-sm rounded-b-none bg-shade focus:ring-0 ${focusRing} shadow-input shadow-input focus-visible:shadow-input-focus data-[state=open]:shadow-input-focus text-neutral-highlighted aria-[invalid=true]:shadow-input-error! delay-50`
         }
       },
       defaultVariants: {
@@ -427,7 +442,7 @@ export default defineAppConfig({
           }
         },
         variant: {
-          bcGov: 'peer ring-0! rounded-t-sm rounded-b-none bg-shade focus:ring-0 focus:outline-none shadow-input shadow-input focus-visible:shadow-input-focus data-[state=open]:shadow-input-focus text-neutral-highlighted aria-[invalid=true]:shadow-input-error! delay-50'
+          bcGov: `peer ring-0! rounded-t-sm rounded-b-none bg-shade focus:ring-0 ${focusRing} shadow-input shadow-input focus-visible:shadow-input-focus data-[state=open]:shadow-input-focus text-neutral-highlighted aria-[invalid=true]:shadow-input-error! delay-50`
         }
       },
       defaultVariants: {
@@ -449,7 +464,7 @@ export default defineAppConfig({
           }
         },
         variant: {
-          bcGov: 'peer rounded-t-sm rounded-b-none bg-shade focus:ring-0 focus:outline-none shadow-input focus:shadow-input-focus text-neutral-highlighted aria-invalid:shadow-input-error aria-invalid:focus:shadow-input-error aria-invalid:ring-0'
+          bcGov: `peer rounded-t-sm rounded-b-none bg-shade focus:ring-0 ${textFieldFocusRing} shadow-input focus:shadow-input-focus text-neutral-highlighted aria-invalid:shadow-input-error aria-invalid:focus:shadow-input-error aria-invalid:ring-0`
         }
       },
       defaultVariants: {

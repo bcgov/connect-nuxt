@@ -29,17 +29,16 @@ defineProps<{
     <template v-if="heading?.label || $slots.header" #header>
       <slot name="header">
         <div class="flex items-center justify-between gap-2.5">
-          <component :is="heading?.level || 'h2'">
-            <div class="flex items-center gap-2.5">
-              <UIcon
-                v-if="heading?.icon"
-                :name="heading.icon"
-                :class="heading?.iconClass || 'size-6 shrink-0 text-primary'"
-              />
-              <span :class="heading?.labelClass || 'font-semibold text-neutral-highlighted text-base'">
-                {{ heading?.label }}
-              </span>
-            </div>
+          <component :is="heading?.level || 'h2'" class="flex items-center gap-2.5">
+            <UIcon
+              v-if="heading?.icon"
+              :name="heading.icon"
+              :class="heading?.iconClass || 'size-6 shrink-0 text-primary'"
+              aria-hidden="true"
+            />
+            <span :class="heading?.labelClass || 'font-semibold text-neutral-highlighted text-base'">
+              {{ heading?.label }}
+            </span>
           </component>
 
           <div class="flex items-center gap-2.5">

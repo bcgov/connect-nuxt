@@ -38,7 +38,10 @@ const padding = paddingClass === 'x-default'
 </script>
 
 <template>
-  <fieldset :aria-labelledby="legendId" :aria-describedby="descriptionId">
+  <fieldset
+    :aria-labelledby="legendId"
+    :aria-describedby="(description || $slots.description) ? descriptionId : undefined"
+  >
     <div
       :class="[
         'flex gap-4 sm:gap-6',
@@ -67,7 +70,7 @@ const padding = paddingClass === 'x-default'
             </div>
           </slot>
         </legend>
-        <div v-if="description || $slots.description" id="descriptionId">
+        <div v-if="description || $slots.description" :id="descriptionId">
           <slot name="description">
             <p>
               {{ description }}
